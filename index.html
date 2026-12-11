@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ride-hailing website redesign</title>
+<meta name="claude:search" content="A portfolio case study for a concept redesign of a ride-hailing company's website. It shows the home page, the ride booking flow, autonomous-vehicle and advertising pages, and the foundations, as screens you can scroll inside browser frames. Black and white, in the style of a Behance project page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c0c0c);--soft:light-dark(#f3f3f3,#181818);--ink:light-dark(#000000,#f5f5f5);--mute:light-dark(#545454,#a8a8a8);--line:light-dark(#e2e2e2,#2c2c2c);--acc:light-dark(#276ef1,#6c9cff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.06;margin:0;font-weight:700;letter-spacing:-.02em}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+a{color:var(--acc)}
+img{display:block;width:100%;height:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hero{background:#000;color:#fff;padding:56px 0 0}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:end}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.tags span{border:1px solid #444;border-radius:99px;padding:4px 12px;font-size:14px;color:#ddd}
+.hero h1{font-size:clamp(36px,5.2vw,52px)}
+.hero p{font-size:17px;color:#cfcfcf;max-width:34em;margin:18px 0 28px}
+.meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding-bottom:48px;font-size:14px;color:#bbb}
+.meta b{display:block;font-size:16px;color:#fff}
+.shot{border-radius:14px 14px 0 0;overflow:hidden;max-height:520px;border:1px solid #333;border-bottom:0}
+@media(max-width:820px){.hero .w{grid-template-columns:1fr}.meta{padding-bottom:8px}.shot{max-height:340px}}
+</style>
+<header class="hero" id="top">
+ <div class="w">
+  <div>
+   <div class="tags"><span>Concept redesign</span><span>Website</span><span>Figma</span></div>
+   <h1>Go anywhere, with fewer steps</h1>
+   <p>A redesign of a ride-hailing company's website. A rider moves from the home page to a booked ride in five steps, and partner pages for autonomous vehicles and advertising share the same components.</p>
+   <div class="meta">
+    <div><b>Scope</b>11 frames, 5 areas</div>
+    <div><b>Format</b>Desktop, 1440 px</div>
+    <div><b>Tools</b>Figma, SVG</div>
+   </div>
+  </div>
+  <div class="shot"><img src="home.jpg" alt="Home page of the redesigned site" width="1440" height="3235"></div>
+ </div>
+</header>
+
+<style>
+.brief{padding:72px 0 56px}
+.brief .w{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.brief h2{font-size:22px;margin-bottom:10px}
+.brief p{color:var(--mute);margin:0}
+.brief ul{margin:0;padding-left:18px;color:var(--mute)}
+.note{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:14px;grid-column:1/-1}
+@media(max-width:820px){.brief .w{grid-template-columns:1fr}}
+.journey{padding:0 0 72px}
+.journey h2{font-size:22px;margin-bottom:18px}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;list-style:none;margin:0;padding:0}
+.steps li{background:var(--soft);border-radius:12px;padding:16px;position:relative}
+.steps b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;font-size:14px;margin-bottom:10px}
+.steps span{display:block;font-weight:600}
+.steps small{color:var(--mute);font-size:14px}
+@media(max-width:820px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="brief">
+ <div class="w">
+  <div><h2>The brief</h2><p>Get riders from landing to booking faster. Make services easy to find, and give partner audiences (autonomous fleets and advertisers) pages that feel like the same product.</p></div>
+  <div><h2>What I did</h2><ul><li>Put pickup and dropoff in the hero, so "See prices" goes straight to the map booking view</li><li>Rebuilt 11 frames as named, editable Figma layers</li><li>Defined foundations: colour, type scale, buttons, inputs and cards</li></ul></div>
+  <div><h2>Outcome</h2><p>A Figma kit with 7 reusable components (nav, button, input, service card, step card, ride option, article card) and a mapped rider journey.</p></div>
+  <p class="note">Concept work for my portfolio, not affiliated with any company. The brand is renamed and the logo is a placeholder.</p>
+ </div>
+</section>
+<section class="journey">
+ <div class="w">
+  <h2>Rider journey</h2>
+  <ol class="steps" id="steps"></ol>
+ </div>
+</section>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);border-top:1px solid var(--line)}
+.nav .w{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px}
+.nav a{flex:none;text-decoration:none;color:var(--ink);padding:8px 14px;border-radius:99px;font-size:15px;font-weight:500}
+.nav a:hover,.nav a:focus-visible{background:var(--soft);outline:none}
+@media(max-width:900px){.nav{position:static}}
+.screens{background:var(--soft);padding:56px 0 80px}
+.scr{margin-bottom:64px;scroll-margin-top:72px}
+.scr h3{font-size:clamp(24px,3vw,32px)}
+.scr .d{color:var(--mute);margin:8px 0 18px;max-width:60ch}
+.frame{background:var(--bg);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.08)}
+.bar{display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.bar i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.bar span{margin-left:10px;font-size:13px;color:var(--mute);flex:1}
+.bar button{font:inherit;font-size:14px;font-weight:600;color:var(--ink);background:none;border:1px solid var(--line);border-radius:99px;padding:8px 16px;min-height:40px;cursor:pointer}
+.bar button:focus-visible{outline:2px solid var(--acc)}
+.view{max-height:680px;overflow-y:auto}
+.frame.open .view{max-height:none}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:820px){.pair{grid-template-columns:1fr}}
+footer{background:#000;color:#ddd;padding:40px 0}
+footer .w{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+footer a{color:#8fb3ff}
+</style>
+<nav class="nav" aria-label="Screens"><div class="w" id="nav"></div></nav>
+<section class="screens"><div class="w" id="screens"></div></section>
+<footer><div class="w"><span>Concept redesign · Website</span><a href="#top">Back to top</a></div></footer>
+
+<script>
+{
+const J=[['Discover','Hero with pickup and dropoff'],['Choose a service','Six service cards'],['Learn how it works','Three steps'],['Pick a ride type','Ride options'],['Book','Map booking view']];
+document.getElementById('steps').innerHTML=J.map((j,i)=>`<li><b>${i+1}</b><span>${j[0]}</span><small>${j[1]}</small></li>`).join('');
+const S=[
+ ['overview','Design overview','Every area, the reusable components and the rider journey on one sheet.',[['overview.jpg',2037]]],
+ ['home','Home page','Five sections: hero and booking, explore services, how to request a ride, more ways to use it, and popular ride options.',[['home.jpg',3235]]],
+ ['booking','Ride booking','"See prices" in the hero opens a split view: a booking panel next to a live map.',[['booking.jpg',850]]],
+ ['autonomous','Autonomous vehicles','Partner-facing story sections on the rider experience and fleet operations.',[['av-experience.jpg',760],['av-fleet.jpg',760]]],
+ ['advertising','Advertising','Ad formats and a related-articles hub, built from the same card component.',[['ad-formats.jpg',620],['ad-articles.jpg',760]]],
+ ['foundations','Foundations & components','Colour, type scale, buttons, inputs and cards. Every page above is built from these.',[['foundations.jpg',1040]]]
+];
+const fr=(t,src,h)=>`<div class="frame"><div class="bar"><i></i><i></i><i></i><span>${t} · 1440 px</span>${h>900?'<button type="button" aria-expanded="false">Show full page</button>':''}</div><div class="view"><img loading="lazy" src="${src}" alt="${t} screen" width="1440" height="${h}"></div></div>`;
+document.getElementById('nav').innerHTML=S.map(s=>`<a href="#${s[0]}">${s[1]}</a>`).join('');
+document.getElementById('screens').innerHTML=S.map(s=>`<article class="scr" id="${s[0]}"><h3>${s[1]}</h3><p class="d">${s[2]}</p><div class="${s[3].length>1?'pair':''}">${s[3].map(x=>fr(s[1],x[0],x[1])).join('')}</div></article>`).join('');
+document.getElementById('screens').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const f=b.closest('.frame');const o=f.classList.toggle('open');b.textContent=o?'Collapse':'Show full page';b.setAttribute('aria-expanded',o);if(!o)f.scrollIntoView({block:'start'})});
+}
+</script>
+</body>
+</html>
